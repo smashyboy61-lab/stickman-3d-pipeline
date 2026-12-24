@@ -1,0 +1,10 @@
+# third-party checkouts (pinned in TOOLS.md)
+3d-stickman-animation-engine/
+stick-it/
+pyenv/
+# render scratch
+*.log
+proof/**/frames/
+proof/**/_raw.mp4
+proof/tmp/
+__pycache__/
