@@ -24,8 +24,18 @@ cd stick-it
 
 ## Gates
 
-- G0 audit: done
-- G1 true-3D tech test: done, waiting for approval — see `proof/G1_TECH_TEST.md`
-- G2 story + shot list + previs: next
+- G0 audit: done (past chat, summary in reply)
+- G1 true-3D tech test: approved — see `proof/G1_TECH_TEST.md`
+- G2 story + shot list + previs: delivered, waiting for "G2 approved" — see `proof/g2/G2_REPORT.md`
 - G3 15-second proof: pending G2 approval
 - G4 full render + QA: pending G3 approval
+
+## Quick check (G2 previs package)
+
+```bash
+./pyenv/Scripts/python.exe scripts/g2_sets.py                 # build 5 set scenes -> projects/g2/sets/*.json
+./pyenv/Scripts/python.exe scripts/render_g2.py projects/g2/manifests/sets.json   # render plates (add --only s1..s5)
+./pyenv/Scripts/python.exe scripts/g2_chars.py                # build character scenes + manifest (92 tiles)
+./pyenv/Scripts/python.exe scripts/render_g2.py projects/g2/manifests/chars.json  # render character tiles
+./pyenv/Scripts/python.exe scripts/compose_g2.py              # stills, sheets, style frames, contact sheet, SRT
+```

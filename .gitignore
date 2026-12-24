@@ -7,4 +7,7 @@ pyenv/
 proof/**/frames/
 proof/**/_raw.mp4
 proof/tmp/
+proof/**/_ref/pv_*
+proof/g2/character_tiles/
+proof/g2/characters/tiles/
 __pycache__/
