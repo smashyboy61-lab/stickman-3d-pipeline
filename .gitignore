@@ -8,6 +8,9 @@ proof/**/frames/
 proof/**/_raw.mp4
 proof/tmp/
 proof/**/_ref/pv_*
-proof/g2/character_tiles/
 proof/g2/characters/tiles/
 __pycache__/
+# G3 scratch
+proof/**/_g3_video_noaudio.mp4
+proof/**/audio/raw/
+proof/**/audio/mix_raw.wav

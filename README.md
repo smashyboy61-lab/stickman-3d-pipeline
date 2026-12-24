@@ -26,8 +26,8 @@ cd stick-it
 
 - G0 audit: done (past chat, summary in reply)
 - G1 true-3D tech test: approved — see `proof/G1_TECH_TEST.md`
-- G2 story + shot list + previs: delivered, waiting for "G2 approved" — see `proof/g2/G2_REPORT.md`
-- G3 15-second proof: pending G2 approval
+- G2 story + shot list + previs: approved (`8c92f6d`) — see `proof/g2/G2_REPORT.md`
+- G3 0–17 s proof: delivered, waiting for "G3 approved" — see `proof/g3/G3_REPORT.md`
 - G4 full render + QA: pending G3 approval
 
 ## Quick check (G2 previs package)
@@ -38,4 +38,16 @@ cd stick-it
 ./pyenv/Scripts/python.exe scripts/g2_chars.py                # build character scenes + manifest (92 tiles)
 ./pyenv/Scripts/python.exe scripts/render_g2.py projects/g2/manifests/chars.json  # render character tiles
 ./pyenv/Scripts/python.exe scripts/compose_g2.py              # stills, sheets, style frames, contact sheet, SRT
+```
+
+
+## Quick check (G3 0–17 s proof)
+
+```bash
+./pyenv/Scripts/python.exe scripts/g3_capture.py              # 510 raw frames -> proof/g3/frames/ (ignored)
+./pyenv/Scripts/python.exe scripts/g3_text.py                 # overlay checks (safe areas, chips, spelling, SRT)
+./pyenv/Scripts/python.exe scripts/g3_video.py                # compose overlays + encode -> proof/g3/_g3_video_noaudio.mp4
+./pyenv/Scripts/python.exe scripts/g3_audio.py                # stems + mix -> proof/g3/audio/mix.wav
+ffmpeg -y -i proof/g3/_g3_video_noaudio.mp4 -i proof/g3/audio/mix.wav -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart proof/g3/g3_preview_0-17s.mp4
+./pyenv/Scripts/python.exe scripts/qa_video.py proof/g3/g3_preview_0-17s.mp4 --scene-thr 0.10 --json proof/g3/g3_qa_video.json
 ```
