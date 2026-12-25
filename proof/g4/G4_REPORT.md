@@ -9,7 +9,7 @@
 - Video stream SHA-256: v3 = 57d52eff0d1276b212a537310bd372628caf84d501fd72984c4d6f11f8aa6a68 == v2 = 57d52eff0d1276b212a537310bd372628caf84d501fd72984c4d6f11f8aa6a68 -> **identical: True**.
 - Shot 3 VO: text "It was destroyed." (caption "destroyed."), dur 0.678 s, active 0.46 s, 1 speech run; placeAt 3.86 s (slot 3.8-5.6 s).
 - Superseded archives (do not use): `archive/G4_full_36s_v1_superseded.mp4` (v1), `archive/G4_full_36s_v2_superseded.mp4` (v2). Final copy also at `final/G4_full_36s_1080x1920.mp4`.
-- GitHub mirror (docs/JSON only, MP4/PNG stay local): `smashyboy61-lab/stickman-3d-pipeline` branch `main` — v2 commits acc0688, 27fcbe9, 474e402, 3a2e46d; v3 commits (pending); the final-master docs commit is the latest commit on main (also in `G4_QA.json` → `final_master.mirror`).
+- GitHub mirror (docs/JSON only, MP4/PNG stay local): `smashyboy61-lab/stickman-3d-pipeline` branch `main` — v2 commits acc0688, 27fcbe9, 474e402, 3a2e46d; v3 commits 5711257, 7896646, 0a8956a; the final-master docs commit is the latest commit on main (also in `G4_QA.json` → `final_master.mirror`).
 
 ## Audio fix v3 (audio-only; video stream untouched)
 
