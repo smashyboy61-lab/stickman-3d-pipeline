@@ -28,8 +28,9 @@ cd stick-it
 - G1 true-3D tech test: approved — see `proof/G1_TECH_TEST.md`
 - G2 story + shot list + previs: approved (`8c92f6d`) — see `proof/g2/G2_REPORT.md`
 - G3 0–17 s proof: approved (`93442f9`) — see `proof/g3/G3_REPORT.md`
-- G4 full 36 s render + QA: **FINAL MASTER = v2, approved** — `proof/g4/G4_full_36s_1080x1920.mp4` (v2, 69,120,218 bytes, 1080 frames, 36.000 s) — see `proof/g4/G4_REPORT.md` (MP4/stills/plates are local only: `proof/g4/`)
-- G4 v1 archive (do not use): `proof/g4/archive/G4_full_36s_v1_superseded.mp4` (superseded by v2)
+- G4 full 36 s render + QA: **FINAL MASTER = v3 (audio-fixed)** — `proof/g4/G4_full_36s_1080x1920.mp4` (v3, 69,120,873 bytes, 1080 frames, 36.000 s, -14.2 LUFS / -2.0 dBFS true peak, DC -0.000009; video stream bit-identical to v2) — see `proof/g4/G4_REPORT.md` (MP4/stills/plates are local only: `proof/g4/`)
+- G4 v1 archive (do not use): `proof/g4/archive/G4_full_36s_v1_superseded.mp4` (superseded by v3)
+- G4 v2 archive (do not use): `proof/g4/archive/G4_full_36s_v2_superseded.mp4` (superseded by v3; audio-only fix, video stream identical)
 
 ## Quick check (G2 previs package)
 
@@ -41,7 +42,6 @@ cd stick-it
 ./pyenv/Scripts/python.exe scripts/compose_g2.py              # stills, sheets, style frames, contact sheet, SRT
 ```
 
-
 ## Quick check (G3 0–17 s proof)
 
 ```bash
@@ -52,7 +52,6 @@ cd stick-it
 ffmpeg -y -i proof/g3/_g3_video_noaudio.mp4 -i proof/g3/audio/mix.wav -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart proof/g3/g3_preview_0-17s.mp4
 ./pyenv/Scripts/python.exe scripts/qa_video.py proof/g3/g3_preview_0-17s.mp4 --scene-thr 0.10 --json proof/g3/g3_qa_video.json
 ```
-
 
 ## Quick check (G4 full 36 s)
 

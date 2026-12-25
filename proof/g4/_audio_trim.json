@@ -1,1 +1,1 @@
-{"trimDb": -0.3, "note": "AAC encode raised true peak to -1.6 dBFS; pulled the master down 0.3 dB at mux (I -14.3 LUFS, TP -1.9 dBFS)"}
+{"trimDb": -0.1, "note": "v3 audio-fixed master: mix.wav at -14.0 LUFS / -1.9 dBFS, mux trim -0.1 dB -> MP4 measures -14.2 LUFS / -2.0 dBFS true peak, DC -0.000009"}
