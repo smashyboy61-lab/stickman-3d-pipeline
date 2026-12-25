@@ -28,7 +28,8 @@ cd stick-it
 - G1 true-3D tech test: approved — see `proof/G1_TECH_TEST.md`
 - G2 story + shot list + previs: approved (`8c92f6d`) — see `proof/g2/G2_REPORT.md`
 - G3 0–17 s proof: approved (`93442f9`) — see `proof/g3/G3_REPORT.md`
-- G4 full 36 s render + QA: v2 delivered (accepted v1 + two targeted fixes: shot 15 staff, shot 16 blast core), awaiting final approval — see `proof/g4/G4_REPORT.md` (MP4/stills/plates are local only: `proof/g4/`)
+- G4 full 36 s render + QA: **FINAL MASTER = v2, approved** — `proof/g4/G4_full_36s_1080x1920.mp4` (v2, 69,120,218 bytes, 1080 frames, 36.000 s) — see `proof/g4/G4_REPORT.md` (MP4/stills/plates are local only: `proof/g4/`)
+- G4 v1 archive (do not use): `proof/g4/archive/G4_full_36s_v1_superseded.mp4` (superseded by v2)
 
 ## Quick check (G2 previs package)
 

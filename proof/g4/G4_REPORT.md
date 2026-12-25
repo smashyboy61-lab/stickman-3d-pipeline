@@ -1,9 +1,17 @@
-# G4 Report — full 36.0 s (shots 1–17 + end card) — v2 (two targeted fixes)
+# G4 Report — full 36.0 s (shots 1–17 + end card) — v2 FINAL MASTER (approved)
+
+## Final status
+
+- **FINAL MASTER = v2 = `G4_full_36s_1080x1920.mp4`** (69,120,218 bytes, 1080 frames, 36.000 s, 1080x1920, 30.0 fps CFR). Approved. Use this file only.
+- Re-rendered range: global **f774–905** only (S5 local 114–245). Unchanged: **f0–773** and **f906–1079** (shots 1–14, shot 17, end card), reused from the accepted frames.
+- Final loudness, measured on the MP4 (ebur128=peak=true on the AAC): **-14.3 LUFS** integrated, true peak **-1.9 dBFS**, LRA 3.9 LU.
+- Superseded archive (do not use): `archive/G4_full_36s_v1_superseded.mp4` — old v1 film, reference only.
+- GitHub mirror (docs/JSON only, MP4/PNG stay local): `smashyboy61-lab/stickman-3d-pipeline` branch `main` — v2 commits acc0688, 27fcbe9, 474e402, 3a2e46d; the final-master docs commit is the latest commit on main (also in `G4_QA.json` → `final_master.mirror`).
 
 ## G4 fix pass v2 (accepted G4 + 2 targeted fixes: shot 15 staff, shot 16 blast core)
 
 - Re-rendered ONLY S5 local frames 114–245 = global **774–905** (shot 15 = f774–833, shot 16 = f834–905): 132 raw frames at 2.05 fps in 64.49 s. Shots 1–14, shot 17 and the end card reuse the existing frames (global 0–773 and 906–1079); the audio mix and trims are unchanged (same `audio/mix.wav`, `_audio_trim.json`).
-- `G4_full_36s_v1.mp4` = the accepted v1 film, kept as reference (same 1080x1920 / 36.0 s / AAC specs).
+- `archive/G4_full_36s_v1_superseded.mp4` = old v1 film, **SUPERSEDED** (archive only, do not use; same 1080x1920 / 36.0 s / AAC specs).
 - **FIX 1 — shot 16 blast core (f834–905; core f841–880).** The 3D engine fireball / smoke puffs / debris / scorch, the 3D grey puffs and the 3D blast_core are hidden (`g4_video.py` `applyVfxFix` + `g4_anim.s5_anim`); the blast is built in 2D post (`g4_video.post_shot16`) in strict layer order back → front: (1) 17 dark-grey lumpy smoke blobs — outer top, then a smoke column drifting up-right to f905; (2) 6 overlapping irregular orange puffs (lumpy polar outline, scale 0.60–1.30, opacity 0.85, slight random rotation per frame); (3) the white-hot core: opaque white-gold with bloom, pure white at the centre, never grey or dark, no hole at any frame. f841 = small white-hot point (r 11 px), f843–850 expanding to r = 205 px, holds to f863, f868–880 collapses to orange-gold and breaks into 170 orange embers. No dark red/maroon orb mesh remains (the engine fireball + debris are hidden). The existing gold shock arc (3D `blast_ring`, 0.4 → 12 m in 13 frames) and the engine spark bursts/embers (seeds 621/622/631/632, same startSec/timing) are kept; the shock ring emissive was lowered 3.2/3.6 → 1.7/1.9 so it stays gold and is never paler than the core. The 8 falling tower blocks (`fblock1..8`, spin) keep falling from f843 and rest through f905. A soft cut at y = 292 px keeps every puff/glow below the compact chip (y 140–278).
 - **FIX 2 — shot 15 staff (f774–833).** The old rig-attached staff is removed from the S5 ghost; a slim standalone staff (`staff_g4`, 1.79 m: −0.86 m butt … +0.934 m finial top, shaft r 0.039 → 0.029 m) is anchored on the ghost's right hand (harness `staffGrip`) and kept parallel to the image plane (`camAlign`, tilt 0.0° at every frame). Ghost right arm re-posed to shoulder x −0.95 rad, abduction 0, elbow −0.25 rad (`g4_anim.S15_RIG`), so the hand grips at chest height. Shot 15 lens 26 → 24 mm (FOV 49.55° → 53.13°, +3.6°) to fit the staff inside the frame. Ghost face, hero, chip and caption are unchanged. Measured on frames 774/790/806/820/833: staff x 250–276 px, top tip y 749 → 581 (inside frame, 25 px below the left rose window ring at the tightest frame), butt y 1386 → 1448 (20 px above the caption block top 1468, 40 px left of it), grip y 1018–1080, width 24–33 px at the hand and 20–27 px at the top (was ~60–110 px), tilt 0.0°.
 - Updated: `stills/G4_still_07_shot15.png` (f800), `stills/G4_still_09_shot16_blast.png` (f849); `stills/G4_still_08_shot16_preblast.png` moved from f842 to f839 (f842 now carries the first white-hot point); new `g4_shot15_staff_strip.png` (f774/790/806/820/834) and `g4_shot16_core_strip.png` (f841/843/845/848/853/862/880); `plates_s5/ghost_after.png` (f800) and `plates_s5/shot16_after.png` (f849, with the 2D blast FX); contact sheet regenerated (tiles f780/810/840/870/900 changed).
@@ -16,7 +24,7 @@
 - `G4_poster_1080x1920.png` (shot 17 pull-back, title lockup + end-card lockup, spelling from the approved list).
 - `stills/`: 11 full-res PNG stills (G4_still_01_shot9_impact.png, G4_still_02_shot10.png, G4_still_03_shot11.png, G4_still_04_shot12.png, G4_still_05_shot13.png, G4_still_06_shot14.png, G4_still_07_shot15.png, G4_still_08_shot16_preblast.png, G4_still_09_shot16_blast.png, G4_still_10_shot17.png, G4_still_11_endcard.png).
 - `g4_shot9_flash_strip.png` (f456 / f457 / f458 / f462 / f480), `g4_shot15_staff_strip.png` (f774 / f790 / f806 / f820 / f834), `g4_shot16_core_strip.png` (f841 / f843 / f845 / f848 / f853 / f862 / f880).
-- `G4_full_36s_v1.mp4` (accepted v1 reference) + `G4_full_36s_1080x1920.mp4` (v2 fixed film).
+- `G4_full_36s_1080x1920.mp4` = **FINAL MASTER (v2, approved)**; `archive/G4_full_36s_v1_superseded.mp4` = superseded v1 archive only.
 - `plates_s5/`: before/after — ghost (f800 updated), vortex, shot 16 (f849 updated), shot 17, shot 12.
 - `audio/`: vo.wav, music.wav, sfx.wav, mix.wav (48 kHz stereo, 36.0 s) + lines/ + lines.json; `frames/` raw G4 renders; `_capture.json`, `G4_overlay_meta.json`, `_shot9_fx.json`, `g4_qa_video.json`.
 
@@ -93,10 +101,11 @@ Safe areas 90/990 sides, 120 top, 1600 bottom — all caption/chip/end-card boxe
 - Shot 12: colossus fortress rebuilt with 3 depth layers, varied roofs/spires/gatehouse and teal window clusters.
 - Shot 2: lighter pants, warm low kicker, closer low camera; legs read as two limbs in stride.
 
-## Weaknesses (v2, self-reviewed at 100 % and 25 %)
+## Known weaknesses (final master v2, accepted)
 
-1. Shot 16: the 3D gold shock arc at f850–856 is a large pale-gold ring that sweeps across the very top of the frame behind the chip card (it is the unchanged 3D ring timing); the 2D fireball sits below it, so for those frames the biggest bright shape in the upper frame is the arc, not the fireball.
-2. Shot 15: the staff is held a little in front of the ghost (the arm reaches forward), so the hand and shaft overlap the keep wall rather than the body; at f833 the finial is only ~25 px below the left rose window ring, so a longer staff would touch it. In shot 16 the slim staff is small in the wide frame (2 m at ~85 px/m) next to the old thick staff still baked into the reused shot 17 frames.
+1. Shot 16: the 3D gold shock arc at f850–856 is a large pale-gold ring that sweeps across the top of the frame behind the chip card (unchanged 3D ring timing). For those frames the biggest bright shape up top is the arc, not the fireball.
+2. Shot 17: the staff is thicker than the slim staff in shots 15–16 (the old thick staff is baked into the reused shot 17 frames).
+3. Shot 17: the storm vortex still reads as layered discs in some frames.
 
 ## Gate
-v2 complete, self-QA run. Not uploaded or published anywhere. Awaiting final approval.
+v2 FINAL MASTER, approved. Not uploaded or published anywhere. No further renders.
