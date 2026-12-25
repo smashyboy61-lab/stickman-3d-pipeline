@@ -28,33 +28,16 @@ cd stick-it
 - G1 true-3D tech test: approved — see `proof/G1_TECH_TEST.md`
 - G2 story + shot list + previs: approved (`8c92f6d`) — see `proof/g2/G2_REPORT.md`
 - G3 0–17 s proof: approved (`93442f9`) — see `proof/g3/G3_REPORT.md`
-- G4 full 36 s render + QA: delivered, awaiting final approval — see `proof/g4/G4_REPORT.md` (MP4/stills/plates are local only: `proof/g4/`)
+- G4 full 36 s render + QA: v2 delivered (accepted v1 + two targeted fixes: shot 15 staff, shot 16 blast core), awaiting final approval — see `proof/g4/G4_REPORT.md` (MP4/stills/plates are local only: `proof/g4/`)
 
-## Quick check (G2 previs package)
-
-```bash
-./pyenv/Scripts/python.exe scripts/g2_sets.py                 # build 5 set scenes -> projects/g2/sets/*.json
-./pyenv/Scripts/python.exe scripts/render_g2.py projects/g2/manifests/sets.json   # render plates (add --only s1..s5)
-./pyenv/Scripts/python.exe scripts/g2_chars.py                # build character scenes + manifest (92 tiles)
-./pyenv/Scripts/python.exe scripts/render_g2.py projects/g2/manifests/chars.json  # render character tiles
-./pyenv/Scripts/python.exe scripts/compose_g2.py              # stills, sheets, style frames, contact sheet, SRT
-```
-
-## Quick check (G3 0–17 s proof)
-
-```bash
-./pyenv/Scripts/python.exe scripts/g3_capture.py              # 510 raw frames -> proof/g3/frames/ (ignored)
-./pyenv/Scripts/python.exe scripts/g3_text.py                 # overlay checks (safe areas, chips, spelling, SRT)
-./pyenv/Scripts/python.exe scripts/g3_video.py                # compose overlays + encode -> proof/g3/_g3_video_noaudio.mp4
-./pyenv/Scripts/python.exe scripts/g3_audio.py                # stems + mix -> proof/g3/audio/mix.wav
-ffmpeg -y -i proof/g3/_g3_video_noaudio.mp4 -i proof/g3/audio/mix.wav -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart proof/g3/g3_preview_0-17s.mp4
-./pyenv/Scripts/python.exe scripts/qa_video.py proof/g3/g3_preview_0-17s.mp4 --scene-thr 0.10 --json proof/g3/g3_qa_video.json
-```
 
 ## Quick check (G4 full 36 s)
 
 ```bash
 ./pyenv/Scripts/python.exe scripts/g4_capture.py              # 684 new frames -> proof/g4/frames/ (ignored); shots 1-8 stay on proof/g3/frames
+./pyenv/Scripts/python.exe scripts/g4_capture.py --s5-patch # v2 fix pass only: re-render S5 local 114-245 -> global 774-905 (132 frames; shots 1-14, 17, end card stay reused)
+./pyenv/Scripts/python.exe scripts/g4_s15_probe.py            # shot 15 staff framing probe -> proof/g4/_s15_staff.json
+./pyenv/Scripts/python.exe scripts/g4_s16_probe.py            # shot 16 camera projections -> proof/g4/_s16_cam.json (2D blast post)
 ./pyenv/Scripts/python.exe scripts/g4_text.py                 # overlay checks (17 captions, compact chips 15/16 only, safe areas, spelling, SRT)
 ./pyenv/Scripts/python.exe scripts/g4_audio.py                # 36 s VO + D minor 104 BPM music + SFX -> proof/g4/audio/mix.wav (-14.0 LUFS / -2.0 dBFS)
 ./pyenv/Scripts/python.exe scripts/g4_video.py                # shot 9 post FX + end card + overlays + encode/mux -> proof/g4/G4_full_36s_1080x1920.mp4

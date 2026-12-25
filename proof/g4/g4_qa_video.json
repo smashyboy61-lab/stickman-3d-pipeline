@@ -9,7 +9,7 @@
     "color_range": "tv",
     "fps": 30.0,
     "frames": 1080,
-    "bitrate_kbps": 15074.3,
+    "bitrate_kbps": 15159.3,
     "duration": 36.0
   },
   "audio": {
@@ -18,7 +18,7 @@
     "channels": 2,
     "bitrate_kbps": 191.5
   },
-  "size_MB": 68.74,
+  "size_MB": 69.12,
   "freeze": {
     "threshold_mean_abs_diff": 0.02,
     "identical_runs_ge_2_frames": [],
@@ -26,13 +26,13 @@
     "longest_seconds": 0.03
   },
   "motion": {
-    "min_diff": 0.44,
-    "median_diff": 4.209,
-    "max_diff": 91.373
+    "min_diff": 0.442,
+    "median_diff": 3.996,
+    "max_diff": 91.368
   },
   "cuts": {
     "scene_threshold": 0.1,
-    "count": 23,
+    "count": 22,
     "timestamps_sec": [
       2.0,
       3.8,
@@ -54,11 +54,10 @@
       25.6,
       25.8,
       27.8,
-      28.1,
       30.2,
       33.0
     ],
-    "per_30s": 19.2
+    "per_30s": 18.3
   },
   "loudness": {
     "integratedLUFS": -14.3,
