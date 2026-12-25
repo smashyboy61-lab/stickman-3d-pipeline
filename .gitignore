@@ -14,3 +14,7 @@ __pycache__/
 proof/**/_g3_video_noaudio.mp4
 proof/**/audio/raw/
 proof/**/audio/mix_raw.wav
+
+# G4 probe scratch
+proof/g4/_probe/
+proof/**/audio/mix_norm.wav

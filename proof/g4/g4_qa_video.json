@@ -1,0 +1,68 @@
+{
+  "file": "C:\\Users\\yahya\\Documents\\stickman-3d\\proof\\g4\\G4_full_36s_1080x1920.mp4",
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "fps": 30.0,
+    "frames": 1080,
+    "bitrate_kbps": 15074.3,
+    "duration": 36.0
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "bitrate_kbps": 191.5
+  },
+  "size_MB": 68.74,
+  "freeze": {
+    "threshold_mean_abs_diff": 0.02,
+    "identical_runs_ge_2_frames": [],
+    "longest_frames": 1,
+    "longest_seconds": 0.03
+  },
+  "motion": {
+    "min_diff": 0.44,
+    "median_diff": 4.209,
+    "max_diff": 91.373
+  },
+  "cuts": {
+    "scene_threshold": 0.1,
+    "count": 23,
+    "timestamps_sec": [
+      2.0,
+      3.8,
+      3.833,
+      5.6,
+      7.4,
+      9.4,
+      11.0,
+      13.0,
+      15.0,
+      15.233,
+      15.567,
+      17.0,
+      17.033,
+      18.8,
+      20.4,
+      22.0,
+      24.0,
+      25.6,
+      25.8,
+      27.8,
+      28.1,
+      30.2,
+      33.0
+    ],
+    "per_30s": 19.2
+  },
+  "loudness": {
+    "integratedLUFS": -14.3,
+    "truePeakDBFS": -1.9,
+    "lraLU": 3.9
+  }
+}
