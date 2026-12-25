@@ -1,12 +1,23 @@
-# G4 Report — full 36.0 s (shots 1–17 + end card) — v2 FINAL MASTER (approved)
+# G4 Report — full 36.0 s (shots 1–17 + end card) — v3 FINAL MASTER (audio-fixed)
 
 ## Final status
 
-- **FINAL MASTER = v2 = `G4_full_36s_1080x1920.mp4`** (69,120,218 bytes, 1080 frames, 36.000 s, 1080x1920, 30.0 fps CFR). Approved. Use this file only.
+- **FINAL MASTER = v3 = `G4_full_36s_1080x1920.mp4`** (69,120,873 bytes, 1080 frames, 36.000 s, 1080x1920, 30.0 fps CFR). Audio-fixed; video stream bit-identical to v2. Use this file only.
 - Re-rendered range: global **f774–905** only (S5 local 114–245). Unchanged: **f0–773** and **f906–1079** (shots 1–14, shot 17, end card), reused from the accepted frames.
-- Final loudness, measured on the MP4 (ebur128=peak=true on the AAC): **-14.3 LUFS** integrated, true peak **-1.9 dBFS**, LRA 3.9 LU.
-- Superseded archive (do not use): `archive/G4_full_36s_v1_superseded.mp4` — old v1 film, reference only.
-- GitHub mirror (docs/JSON only, MP4/PNG stay local): `smashyboy61-lab/stickman-3d-pipeline` branch `main` — v2 commits acc0688, 27fcbe9, 474e402, 3a2e46d; the final-master docs commit is the latest commit on main (also in `G4_QA.json` → `final_master.mirror`).
+- Final loudness, measured on the MP4 (ebur128=peak=true on the AAC): **-14.2 LUFS** integrated, true peak **-2.0 dBFS**, LRA 3.1 LU.
+- Audio DC offset on MP4 (astats): **-9e-06** (limit 0.001); flat factor 0.0; true peak -2.030625 dBFS; 1728000 samples.
+- Video stream SHA-256: v3 = 57d52eff0d1276b212a537310bd372628caf84d501fd72984c4d6f11f8aa6a68 == v2 = 57d52eff0d1276b212a537310bd372628caf84d501fd72984c4d6f11f8aa6a68 -> **identical: True**.
+- Shot 3 VO: text "It was destroyed." (caption "destroyed."), dur 0.678 s, active 0.46 s, 1 speech run; placeAt 3.86 s (slot 3.8-5.6 s).
+- Superseded archives (do not use): `archive/G4_full_36s_v1_superseded.mp4` (v1), `archive/G4_full_36s_v2_superseded.mp4` (v2). Final copy also at `final/G4_full_36s_1080x1920.mp4`.
+- GitHub mirror (docs/JSON only, MP4/PNG stay local): `smashyboy61-lab/stickman-3d-pipeline` branch `main` — v2 commits acc0688, 27fcbe9, 474e402, 3a2e46d; v3 commits (pending); the final-master docs commit is the latest commit on main (also in `G4_QA.json` → `final_master.mirror`).
+
+## Audio fix v3 (audio-only; video stream untouched)
+
+- Shot 3 VO re-synthesized (Kokoro sid 17, lex us, length-scale 0.84): "Destroyed!" (0.35 s, 0.16 s active) rejected; "Destroyed" (no period) rejected by TTS (OOV); "It was destroyed." accepted (0.678 s, 0.55 s active raw / 0.46 s after HPF, one run). Caption stays "destroyed."; placeAt 3.86 s.
+- 25 Hz 2nd-order Butterworth high-pass (sosfiltfilt, axis=0) applied to every VO line and to the final mix; DC offset removed (line 3 +0.02986 -> ~0).
+- Master gain trimmed -0.1 dB at mux: WAV master -14.0 LUFS / -1.9 dBFS -> MP4 -14.2 LUFS / -2.0 dBFS true peak, LRA 3.1.
+- Remux used `-c:v copy`: video stream SHA-256 identical to v2 (see above). AAC 48 kHz stereo 192 kbps, faststart, 36.000 s, 1080 frames.
+- `mix_norm.wav` written with the same content as final `mix.wav`.
 
 ## G4 fix pass v2 (accepted G4 + 2 targeted fixes: shot 15 staff, shot 16 blast core)
 
@@ -24,14 +35,14 @@
 - `G4_poster_1080x1920.png` (shot 17 pull-back, title lockup + end-card lockup, spelling from the approved list).
 - `stills/`: 11 full-res PNG stills (G4_still_01_shot9_impact.png, G4_still_02_shot10.png, G4_still_03_shot11.png, G4_still_04_shot12.png, G4_still_05_shot13.png, G4_still_06_shot14.png, G4_still_07_shot15.png, G4_still_08_shot16_preblast.png, G4_still_09_shot16_blast.png, G4_still_10_shot17.png, G4_still_11_endcard.png).
 - `g4_shot9_flash_strip.png` (f456 / f457 / f458 / f462 / f480), `g4_shot15_staff_strip.png` (f774 / f790 / f806 / f820 / f834), `g4_shot16_core_strip.png` (f841 / f843 / f845 / f848 / f853 / f862 / f880).
-- `G4_full_36s_1080x1920.mp4` = **FINAL MASTER (v2, approved)**; `archive/G4_full_36s_v1_superseded.mp4` = superseded v1 archive only.
+- `G4_full_36s_1080x1920.mp4` = **FINAL MASTER (v3, audio-fixed)**; `archive/G4_full_36s_v1_superseded.mp4` = superseded v1; `archive/G4_full_36s_v2_superseded.mp4` = superseded v2; video stream identical to v2.
 - `plates_s5/`: before/after — ghost (f800 updated), vortex, shot 16 (f849 updated), shot 17, shot 12.
 - `audio/`: vo.wav, music.wav, sfx.wav, mix.wav (48 kHz stereo, 36.0 s) + lines/ + lines.json; `frames/` raw G4 renders; `_capture.json`, `G4_overlay_meta.json`, `_shot9_fx.json`, `g4_qa_video.json`.
 
 ## QA numbers (measured on the final MP4, G4_QA.json)
 
 - Frames: 1080 H.264 packets, uniform PTS delta 0.0333 s (CFR=True), duration 36.000 s.
-- Loudness (ebur128=peak=true on final AAC): integrated -14.3 LUFS (target -14.0 ±0.5), true peak -1.9 dBFS (limit -1.6), LRA 3.9 LU (min 3). The WAV master was -14.0 / -2.0 / 4.0; the AAC encode raised the true peak to -1.6 dBFS, so the master was pulled down 0.3 dB at mux (proof/g4/_audio_trim.json) -> -14.3 LUFS / -1.9 dBFS.
+- Loudness (ebur128=peak=true on final AAC): integrated -14.2 LUFS (target -14.0 ±0.5), true peak -2.0 dBFS (limit -1.6), LRA 3.1 LU (min 3). WAV master -14.0 LUFS / -1.9 dBFS; mux trim -0.1 dB -> MP4 -14.2 LUFS / -2.0 dBFS.
 - Audio master details (proof/g4/audio/, 36.0 s, 48 kHz stereo): D minor 104 BPM arc — mystery 0-11 s (pad + horn), wonder riser 11-20.4 s (arp + kick entering 17 s), tension drop 20.4-22 s (drone), heroic 22-25.8 s, storm peak 25.8-33 s (biggest at shots 16-17: brass + choir + layered drums + tom roll into 33.0), resolve on a D major chord at 33.0 s under the end card; longest quiet run 0.074 s (no gap > 0.3 s); last 300 ms cosine fade to silence. VO: Kokoro sid 17, 17 lines one per shot, hard stop 5 ms before each cut, 126-250 wpm, all fit inside their shot.
 - Freeze: identical runs ≥ 2 frames = 0; longest run 1 frame(s); min frame diff 0.442 (135x240 luma).
 - Scene detect (thr 0.10): 22 cuts = 18.3 per 30 s → [2.0, 3.8, 3.833, 5.6, 7.4, 9.4, 11.0, 13.0, 15.0, 15.233, 15.567, 17.0, 17.033, 18.8, 20.4, 22.0, 24.0, 25.6, 25.8, 27.8, 30.2, 33.0].
@@ -101,11 +112,11 @@ Safe areas 90/990 sides, 120 top, 1600 bottom — all caption/chip/end-card boxe
 - Shot 12: colossus fortress rebuilt with 3 depth layers, varied roofs/spires/gatehouse and teal window clusters.
 - Shot 2: lighter pants, warm low kicker, closer low camera; legs read as two limbs in stride.
 
-## Known weaknesses (final master v2, accepted)
+## Known weaknesses (final master v3, accepted)
 
 1. Shot 16: the 3D gold shock arc at f850–856 is a large pale-gold ring that sweeps across the top of the frame behind the chip card (unchanged 3D ring timing). For those frames the biggest bright shape up top is the arc, not the fireball.
 2. Shot 17: the staff is thicker than the slim staff in shots 15–16 (the old thick staff is baked into the reused shot 17 frames).
 3. Shot 17: the storm vortex still reads as layered discs in some frames.
 
 ## Gate
-v2 FINAL MASTER, approved. Not uploaded or published anywhere. No further renders.
+v3 FINAL, audio-fixed. Video stream bit-identical to v2. Not uploaded or published anywhere. No further renders.
